@@ -29,16 +29,22 @@ export function Preloader() {
 
     document.body.style.overflow = "hidden";
 
-    const isMobile = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
-    const countDuration = isMobile ? 0.45 : 0.8;
-    const slideDuration = isMobile ? 0.35 : 0.5;
+    const countDuration = 0.35;
+    const slideDuration = 0.25;
 
     const state = { count: 0 };
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      document.body.style.overflow = "";
+      setIsDone(true);
+    };
+
+    const safetyTimer = window.setTimeout(finish, 600);
+
     const tl = gsap.timeline({
-      onComplete: () => {
-        document.body.style.overflow = "";
-        setIsDone(true);
-      },
+      onComplete: finish,
     });
 
     tl.to(state, {
@@ -59,6 +65,7 @@ export function Preloader() {
     });
 
     return () => {
+      window.clearTimeout(safetyTimer);
       document.body.style.overflow = "";
       tl.kill();
     };
@@ -69,6 +76,7 @@ export function Preloader() {
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       className="fixed inset-0 z-[9998] flex flex-col justify-between bg-black p-6 sm:p-12 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-white select-none"
     >
       <div className="flex items-center justify-between text-xs font-mono tracking-widest text-white/70 uppercase">

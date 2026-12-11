@@ -75,13 +75,26 @@ export function Hackathons() {
     path.style.strokeDashoffset = `${totalLength}`;
 
     let lastEmit = 0;
-    let rafId: number;
+    let rafId = 0;
+    let particleLoopActive = false;
+
+    const updateParticles = () => {
+      const now = performance.now();
+      particlesRef.current = particlesRef.current.filter((p) => now - p.createdAt < 600);
+      setParticles([...particlesRef.current]);
+      if (particlesRef.current.length > 0) {
+        rafId = requestAnimationFrame(updateParticles);
+      } else {
+        particleLoopActive = false;
+      }
+    };
 
     const trigger = ScrollTrigger.create({
       trigger: containerRef.current,
       start: "top 65%",
       end: "bottom 75%",
       scrub: 0.3,
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         const progress = Math.min(Math.max(self.progress, 0), 1);
         path.style.strokeDashoffset = `${totalLength * (1 - progress)}`;
@@ -109,6 +122,10 @@ export function Hackathons() {
             char: Math.random() > 0.5 ? "1" : "0",
             createdAt: now,
           });
+          if (!particleLoopActive) {
+            particleLoopActive = true;
+            rafId = requestAnimationFrame(updateParticles);
+          }
         }
 
         const currentLapIndex = Math.floor(progress * totalLaps);
@@ -116,18 +133,11 @@ export function Hackathons() {
       },
     });
 
-    const updateParticles = () => {
-      const now = performance.now();
-      particlesRef.current = particlesRef.current.filter((p) => now - p.createdAt < 600);
-      setParticles([...particlesRef.current]);
-      rafId = requestAnimationFrame(updateParticles);
-    };
-    rafId = requestAnimationFrame(updateParticles);
-
+    const cardTweens: gsap.core.Tween[] = [];
     cardsRef.current.forEach((card, idx) => {
       if (!card) return;
       const isLeft = idx % 2 === 0;
-      gsap.fromTo(
+      const tween = gsap.fromTo(
         card,
         {
           clipPath: isLeft ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
@@ -144,6 +154,7 @@ export function Hackathons() {
             trigger: card,
             start: "top 85%",
             once: true,
+            invalidateOnRefresh: true,
             onEnter: () => {
               const badge = card.querySelector(".winner-badge");
               if (badge) {
@@ -157,10 +168,15 @@ export function Hackathons() {
           },
         }
       );
+      cardTweens.push(tween);
     });
 
     return () => {
       trigger.kill();
+      cardTweens.forEach((t) => {
+        t.scrollTrigger?.kill();
+        t.kill();
+      });
       cancelAnimationFrame(rafId);
     };
   }, [totalLaps]);
@@ -333,12 +349,12 @@ export function Hackathons() {
                 ref={(el) => {
                   cardsRef.current[index] = el;
                 }}
-                className={`relative lg:absolute lg:w-[42%] will-change-[clip-path,transform] ${posClass}`}
+                className={`relative lg:absolute lg:w-[42%] ${posClass}`}
                 style={{ perspective: "900px" }}
               >
                 <div className="pl-14 lg:pl-0">
                   <div className="lg:hidden absolute left-0 w-12 top-7 -translate-y-1/2 flex items-center justify-center">
-                    <div className="w-6 h-6 rounded-full border border-white/40 bg-black flex items-center justify-center font-mono text-[9px] text-white">
+                    <div className="w-6 h-6 rounded-full border border-white/40 bg-black flex items-center justify-center font-mono text-[11px] text-white">
                       <DecodeText text={lapNum} />
                     </div>
                   </div>
@@ -348,13 +364,13 @@ export function Hackathons() {
                     onMouseLeave={handleCardMouseLeave}
                     data-cursor="view"
                     data-cursor-label="RACE"
-                    className={`p-6 sm:p-8 rounded-2xl border transition-all duration-300 backdrop-blur-md will-change-transform ${
+                    className={`p-6 sm:p-8 max-lg:p-5 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-300 backdrop-blur-md ${
                       isPassed
                         ? "border-white/30 bg-white/[0.04] shadow-[0_0_30px_rgba(255,255,255,0.03)]"
                         : "border-white/10 bg-white/[0.01]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-white/10">
+                    <div className="flex items-center justify-between gap-4 max-lg:flex-wrap max-lg:gap-2 mb-4 pb-3 border-b border-white/10">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs uppercase tracking-widest text-white/40">
                           <DecodeText text={`LAP ${lapNum}`} />
@@ -366,7 +382,7 @@ export function Hackathons() {
                       </div>
 
                       <div
-                        className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider font-semibold border flex items-center gap-1.5 ${
+                        className={`px-3 py-1 max-lg:px-2.5 max-lg:py-0.5 rounded-full font-mono text-[10px] max-lg:text-[11px] uppercase tracking-wider font-semibold border flex items-center gap-1.5 ${
                           isWinner || isFinalist
                             ? "winner-badge bg-white text-black border-white"
                             : "border-white/20 text-white/70 bg-white/[0.02]"

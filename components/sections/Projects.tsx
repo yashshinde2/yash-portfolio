@@ -31,25 +31,32 @@ export function Projects() {
     gsap.registerPlugin(ScrollTrigger);
 
     const rows = rowsRef.current.filter(Boolean);
-    if (rows.length > 0) {
-      gsap.fromTo(
-        rows,
-        { clipPath: "inset(100% 0 0 0)" },
-        {
-          clipPath: "inset(0% 0 0 0)",
-          duration: 0.75,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: listRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-    }
+    const revealTween =
+      rows.length > 0
+        ? gsap.fromTo(
+            rows,
+            { clipPath: "inset(100% 0 0 0)" },
+            {
+              clipPath: "inset(0% 0 0 0)",
+              duration: 0.75,
+              stagger: 0.08,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: listRef.current,
+                start: "top 80%",
+                once: true,
+                invalidateOnRefresh: true,
+              },
+            }
+          )
+        : null;
 
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(pointer: coarse), (hover: none)").matches) {
+      return () => {
+        revealTween?.scrollTrigger?.kill();
+        revealTween?.kill();
+      };
+    }
 
     let targetX = 0;
     let targetY = 0;
@@ -58,7 +65,8 @@ export function Projects() {
     let lastX = 0;
     let currentTilt = 0;
     let targetTilt = 0;
-    let rafId: number;
+    let rafId = 0;
+    let active = false;
 
     const handleMouseMove = (e: MouseEvent) => {
       targetX = Math.min(e.clientX + 28, window.innerWidth - 340);
@@ -69,6 +77,7 @@ export function Projects() {
     };
 
     const loop = () => {
+      if (!active) return;
       currentX += (targetX - currentX) * 0.15;
       currentY += (targetY - currentY) * 0.15;
       currentTilt += (targetTilt - currentTilt) * 0.15;
@@ -84,10 +93,23 @@ export function Projects() {
       rafId = requestAnimationFrame(loop);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    rafId = requestAnimationFrame(loop);
+    const io = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      if (active) {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      } else {
+        cancelAnimationFrame(rafId);
+      }
+    });
+    if (listRef.current) io.observe(listRef.current);
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     return () => {
+      revealTween?.scrollTrigger?.kill();
+      revealTween?.kill();
+      io.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       cancelAnimationFrame(rafId);
     };
@@ -126,7 +148,7 @@ export function Projects() {
               ref={(el) => {
                 rowsRef.current[index] = el;
               }}
-              className="group transition-colors duration-200 will-change-[clip-path]"
+              className="group transition-colors duration-200"
               style={{ clipPath: "inset(0% 0 0 0)" }}
               onMouseEnter={() => setHoveredProject(project)}
               onMouseLeave={() => setHoveredProject(null)}
@@ -161,7 +183,7 @@ export function Projects() {
                       {project.badge || (project.award ? "Award Winner" : null)}
                     </span>
                   )}
-                  <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:border-black group-hover:bg-black group-hover:text-white transition-all duration-300 group-hover:scale-105 max-lg:w-9 max-lg:h-9 max-lg:shrink-0">
+                  <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:border-black group-hover:bg-black group-hover:text-white transition-[border-color,background-color,color,transform] duration-300 group-hover:scale-105 max-lg:w-9 max-lg:h-9 max-lg:shrink-0">
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-300 ${
                         isExpanded ? "rotate-180" : ""
@@ -190,7 +212,7 @@ export function Projects() {
                               </span>
                             )}
                             {(project.badge || project.award) && (
-                              <span className="px-2.5 py-0.5 rounded-full border border-white/20 text-white font-mono text-[10px] uppercase tracking-wider">
+                              <span className="px-2.5 py-0.5 rounded-full border border-white/20 text-white font-mono text-[11px] uppercase tracking-wider">
                                 {project.badge || (project.award ? "Award Winner" : null)}
                               </span>
                             )}
@@ -249,7 +271,7 @@ export function Projects() {
                               rel="noopener noreferrer"
                               data-cursor="view"
                               data-cursor-label="GITHUB"
-                              className="inline-flex items-center justify-between px-6 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:py-3.5 max-lg:min-h-[44px]"
+                              className="inline-flex items-center justify-between px-6 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-[background-color,transform] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:py-3.5 max-lg:min-h-[44px]"
                             >
                               <span>View on GitHub</span>
                               <ArrowUpRight className="w-4 h-4" />
@@ -268,7 +290,7 @@ export function Projects() {
 
       <div
         ref={cardRef}
-        className={`fixed top-0 left-0 pointer-events-none z-50 w-72 sm:w-80 rounded-2xl border border-white/20 bg-black/95 text-white p-5 shadow-2xl backdrop-blur-md transition-opacity duration-200 hidden md:block will-change-transform ${
+        className={`fixed top-0 left-0 pointer-events-none z-50 w-72 sm:w-80 rounded-2xl border border-white/20 bg-black/95 text-white p-5 shadow-2xl backdrop-blur-md transition-opacity duration-200 hidden md:block ${
           hoveredProject ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
       >

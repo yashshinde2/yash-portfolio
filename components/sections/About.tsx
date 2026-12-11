@@ -43,34 +43,45 @@ export function About() {
     gsap.registerPlugin(ScrollTrigger);
 
     const words = quoteRef.current?.querySelectorAll(".quote-word");
-    if (words && words.length > 0) {
-      gsap.to(words, {
-        opacity: 1,
-        stagger: 0.08,
-        ease: "none",
-        scrollTrigger: {
-          trigger: quoteRef.current,
-          start: "top 80%",
-          end: "bottom 45%",
-          scrub: true,
-        },
-      });
-    }
+    const quoteTween =
+      words && words.length > 0
+        ? gsap.to(words, {
+            opacity: 1,
+            stagger: 0.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: quoteRef.current,
+              start: "top 80%",
+              end: "bottom 45%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          })
+        : null;
 
     const borders = specTableRef.current?.querySelectorAll(".spec-row-border");
-    if (borders && borders.length > 0) {
-      gsap.to(borders, {
-        scaleX: 1,
-        duration: 0.45,
-        stagger: 0.15,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: specTableRef.current,
-          start: "top 85%",
-          once: true,
-        },
-      });
-    }
+    const bordersTween =
+      borders && borders.length > 0
+        ? gsap.to(borders, {
+            scaleX: 1,
+            duration: 0.45,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: specTableRef.current,
+              start: "top 85%",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          })
+        : null;
+
+    return () => {
+      quoteTween?.scrollTrigger?.kill();
+      quoteTween?.kill();
+      bordersTween?.scrollTrigger?.kill();
+      bordersTween?.kill();
+    };
   }, []);
 
   const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -113,7 +124,7 @@ export function About() {
               return (
                 <span
                   key={`${word}-${i}`}
-                  className={`quote-word inline-block will-change-[opacity] ${
+                  className={`quote-word inline-block ${
                     isLast ? "" : "mr-[0.25em]"
                   }`}
                   style={{ opacity: 0.15 }}

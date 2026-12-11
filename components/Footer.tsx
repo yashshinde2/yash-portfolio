@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/lib/portfolio-data";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,6 +11,7 @@ export function Footer() {
   const [timeChars, setTimeChars] = useState<string[]>([]);
   const btnRef = useRef<HTMLButtonElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const marqueeWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateTime = () => {
@@ -32,49 +32,24 @@ export function Footer() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-
+    const wrap = marqueeWrapRef.current;
     const track = trackRef.current;
-    if (!track) return;
+    if (!wrap || !track) return;
 
-    let xPos = 0;
-    let direction = -1;
-    let baseSpeed = 1.0;
-    let currentSpeed = 1.0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      track.style.animationPlayState = "paused";
+      return;
+    }
 
-    const scrollTrigger = ScrollTrigger.create({
-      onUpdate: (self) => {
-        if (self.direction === 1) {
-          direction = -1;
-        } else if (self.direction === -1) {
-          direction = 1;
-        }
-        const velocity = Math.abs(self.getVelocity());
-        currentSpeed = baseSpeed + Math.min(velocity * 0.003, 6);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        track.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
       },
-    });
+      { threshold: 0 }
+    );
+    io.observe(wrap);
 
-    const updateMarquee = () => {
-      currentSpeed += (baseSpeed - currentSpeed) * 0.05;
-      xPos += direction * currentSpeed;
-
-      const halfWidth = track.scrollWidth / 2;
-      if (xPos <= -halfWidth) {
-        xPos += halfWidth;
-      } else if (xPos > 0) {
-        xPos -= halfWidth;
-      }
-
-      gsap.set(track, { x: xPos });
-    };
-
-    gsap.ticker.add(updateMarquee);
-
-    return () => {
-      gsap.ticker.remove(updateMarquee);
-      scrollTrigger.kill();
-    };
+    return () => io.disconnect();
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -117,10 +92,10 @@ export function Footer() {
 
   return (
     <footer className="relative bg-black text-white border-t border-white/10 overflow-hidden select-none max-lg:pb-[calc(max(1rem,env(safe-area-inset-bottom)))]">
-      <div className="py-6 border-b border-white/10 overflow-hidden">
+      <div ref={marqueeWrapRef} className="py-6 border-b border-white/10 overflow-hidden">
         <div
           ref={trackRef}
-          className="flex gap-8 whitespace-nowrap will-change-transform"
+          className="flex gap-8 whitespace-nowrap w-max animate-[marquee_40s_linear_infinite]"
         >
           {duplicated.map((item, idx) => (
             <div
@@ -144,7 +119,7 @@ export function Footer() {
               {timeChars.map((char, index) => (
                 <span
                   key={`col-${index}`}
-                  className="inline-block overflow-hidden relative"
+                  className="inline-block overflow-hidden relative max-lg:!w-[0.75em]"
                   style={{ width: char === " " ? "0.45em" : char === ":" ? "0.35em" : "0.62em" }}
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -169,7 +144,7 @@ export function Footer() {
             onClick={scrollToTop}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="self-start md:self-auto px-6 py-4 rounded-full border border-white/20 bg-white/5 hover:border-white hover:bg-white hover:text-black transition-all duration-300 font-mono text-xs uppercase tracking-widest flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-sm:self-center max-lg:min-h-[44px]"
+            className="self-start md:self-auto px-6 py-4 rounded-full border border-white/20 bg-white/5 hover:border-white hover:bg-white hover:text-black transition-[border-color,background-color,color,transform] duration-300 font-mono text-xs uppercase tracking-widest flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-sm:self-center max-lg:min-h-[44px]"
             aria-label="Back to top"
           >
             <span>Back to Top</span>

@@ -15,14 +15,21 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
+    const refresh = () => ScrollTrigger.refresh();
     if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        ScrollTrigger.refresh();
-      });
+      document.fonts.ready.then(refresh);
     }
+    window.addEventListener("load", refresh);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobileTouch =
+      window.matchMedia("(max-width: 1023.98px)").matches &&
+      window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+    if (reduceMotion || mobileTouch) {
+      return () => {
+        window.removeEventListener("load", refresh);
+      };
     }
 
     const lenis = new Lenis({
@@ -42,6 +49,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener("load", refresh);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       delete window.__lenis;

@@ -28,6 +28,7 @@ export function ScrollProgress() {
           start: "top top",
           end: "bottom bottom",
           scrub: 0.1,
+          invalidateOnRefresh: true,
         },
       }
     );
@@ -41,7 +42,7 @@ export function ScrollProgress() {
   return (
     <div
       ref={barRef}
-      className="fixed top-0 left-0 right-0 h-[1px] bg-white z-[99999] origin-left pointer-events-none will-change-transform"
+      className="fixed top-0 left-0 right-0 h-[1px] bg-white z-[99999] origin-left pointer-events-none"
       style={{ transform: "scaleX(0)" }}
     />
   );

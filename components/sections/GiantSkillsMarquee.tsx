@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DecodeText } from "@/components/decode-text";
 
 const SKILLS = [
@@ -24,50 +22,24 @@ export function GiantSkillsMarquee() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-
+    const container = containerRef.current;
     const track = trackRef.current;
-    if (!track) return;
+    if (!container || !track) return;
 
-    const isMobile = window.matchMedia("(max-width: 1023.98px)").matches;
-    let xPos = 0;
-    let direction = -1;
-    let baseSpeed = isMobile ? 0.7 : 1.2;
-    let currentSpeed = baseSpeed;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      track.style.animationPlayState = "paused";
+      return;
+    }
 
-    const scrollTrigger = ScrollTrigger.create({
-      onUpdate: (self) => {
-        if (self.direction === 1) {
-          direction = -1;
-        } else if (self.direction === -1) {
-          direction = 1;
-        }
-        const velocity = Math.abs(self.getVelocity());
-        currentSpeed = baseSpeed + Math.min(velocity * 0.004, isMobile ? 4 : 8);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        track.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
       },
-    });
+      { threshold: 0 }
+    );
+    io.observe(container);
 
-    const updateMarquee = () => {
-      currentSpeed += (baseSpeed - currentSpeed) * 0.05;
-      xPos += direction * currentSpeed;
-
-      const halfWidth = track.scrollWidth / 2;
-      if (xPos <= -halfWidth) {
-        xPos += halfWidth;
-      } else if (xPos > 0) {
-        xPos -= halfWidth;
-      }
-
-      gsap.set(track, { x: xPos });
-    };
-
-    gsap.ticker.add(updateMarquee);
-
-    return () => {
-      gsap.ticker.remove(updateMarquee);
-      scrollTrigger.kill();
-    };
+    return () => io.disconnect();
   }, []);
 
   const items = [...SKILLS, ...SKILLS, ...SKILLS, ...SKILLS];
@@ -93,7 +65,7 @@ export function GiantSkillsMarquee() {
 
         <div
           ref={trackRef}
-          className="flex items-center gap-12 sm:gap-16 whitespace-nowrap will-change-transform max-lg:gap-8"
+          className="flex items-center gap-12 sm:gap-16 whitespace-nowrap w-max animate-[marquee_35s_linear_infinite] max-lg:animate-[marquee_55s_linear_infinite] max-lg:gap-8"
         >
           {items.map((skill, index) => (
             <div

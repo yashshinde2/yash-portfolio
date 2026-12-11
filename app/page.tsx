@@ -51,14 +51,14 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/60 border-b border-white/10 max-lg:pt-[env(safe-area-inset-top)]">
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/60 max-lg:backdrop-blur-none max-lg:bg-black/85 border-b border-white/10 max-lg:pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 py-4 max-lg:px-5 max-lg:py-3.5">
           <div className="flex justify-between items-center">
-            <a href="#" className="flex items-center gap-3 group max-lg:min-h-[44px]">
+            <a href="#" className="flex items-center gap-3 group max-lg:min-h-[44px] max-lg:min-w-[44px]">
               <span className="font-mono text-sm font-bold tracking-widest uppercase text-white group-hover:text-white/80 transition-colors">
                 YSS
               </span>
-              <span className="hidden sm:inline-block font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 rounded border border-white/20 text-white/50">
+              <span className="hidden sm:inline-block font-mono text-[10px] max-lg:text-[11px] tracking-widest uppercase px-2 py-0.5 rounded border border-white/20 text-white/50">
                 Portfolio 2026
               </span>
             </a>
@@ -131,7 +131,7 @@ export default function Home() {
                 <span className="font-mono text-base font-bold tracking-widest uppercase text-white">
                   YSS
                 </span>
-                <span className="font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 rounded border border-white/20 text-white/50">
+                <span className="font-mono text-[11px] tracking-widest uppercase px-2 py-0.5 rounded border border-white/20 text-white/50">
                   Index 2026
                 </span>
               </a>

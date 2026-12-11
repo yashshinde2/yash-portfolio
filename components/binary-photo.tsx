@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef } from "react"
+import { getImageProps } from "next/image"
 
 type Props = { src: string; mobileSrc?: string; alt: string; className?: string; radius?: number; cellW?: number; cellH?: number }
 
@@ -7,6 +8,26 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
   const wrapRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  const { props: desktopProps } = getImageProps({
+    src,
+    alt,
+    width: 720,
+    height: 635,
+    priority: true,
+    sizes: "(max-width: 1023px) 280px, 520px",
+  })
+
+  const mobileProps = mobileSrc
+    ? getImageProps({
+        src: mobileSrc,
+        alt,
+        width: 247,
+        height: 516,
+        priority: true,
+        sizes: "280px",
+      }).props
+    : null
 
   useEffect(() => {
     const wrap = wrapRef.current!
@@ -63,8 +84,12 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
     }
 
     const frame = (now: number) => {
+      if (!visible) {
+        raf = 0
+        return
+      }
       raf = requestAnimationFrame(frame)
-      if (!visible || !cols) return
+      if (!cols) return
       if (touch || reduce) {
         const t = (now - t0) / 1000
         tx = w * (0.5 + 0.3 * Math.sin(t * 0.7))
@@ -134,7 +159,10 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
       ripple = performance.now()
     }
 
-    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting })
+    const io = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting
+      if (visible && !raf) raf = requestAnimationFrame(frame)
+    })
     const ro = new ResizeObserver(() => {
       if ((img.currentSrc || img.src) !== lastSrc || img.clientWidth !== w || img.clientHeight !== h) build()
     })
@@ -171,13 +199,18 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
 
   return (
     <div ref={wrapRef} data-cursor="binary" className={`relative select-none ${className}`}>
-      {mobileSrc ? (
+      {mobileProps ? (
         <picture className="contents">
-          <source media="(max-width: 1023.98px)" srcSet={mobileSrc} />
-          <img ref={imgRef} src={src} alt={alt} draggable={false} className="block h-auto w-full max-lg:h-full max-lg:w-auto" />
+          <source media="(max-width: 1023.98px)" srcSet={mobileProps.srcSet} />
+          <img
+            ref={imgRef}
+            {...desktopProps}
+            draggable={false}
+            className="block h-auto w-full max-lg:h-full max-lg:w-auto"
+          />
         </picture>
       ) : (
-        <img ref={imgRef} src={src} alt={alt} draggable={false} className="block h-auto w-full" />
+        <img ref={imgRef} {...desktopProps} draggable={false} className="block h-auto w-full" />
       )}
       <canvas ref={canvasRef} className="pointer-events-none absolute left-0 top-0" />
     </div>

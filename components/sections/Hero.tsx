@@ -301,7 +301,7 @@ export function Hero() {
           <div className="flex items-center justify-center gap-3 max-lg:w-full max-lg:flex-col min-[480px]:max-lg:flex-row">
             <MagneticAnchor
               href="#projects"
-              className="pointer-events-auto px-6 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-all flex items-center justify-center gap-1.5 max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
+              className="pointer-events-auto px-6 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-[background-color,transform] flex items-center justify-center gap-1.5 max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
             >
               <span>View Projects</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               ariaLabel="Download Yash Shinde Resume PDF"
-              className="pointer-events-auto px-6 py-3 rounded-full border border-white/20 text-white font-mono text-xs uppercase tracking-widest hover:border-white hover:bg-white/10 transition-all flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
+              className="pointer-events-auto px-6 py-3 rounded-full border border-white/20 text-white font-mono text-xs uppercase tracking-widest hover:border-white hover:bg-white/10 transition-[border-color,background-color,transform] flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
             >
               <span>Download Resume</span>
               <Download className="w-3.5 h-3.5" />
@@ -326,7 +326,7 @@ export function Hero() {
                 key={link.name}
                 href={link.url}
                 ariaLabel={link.name}
-                className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/10 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-11 max-lg:h-11 max-lg:min-w-[44px] max-lg:min-h-[44px]"
+                className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/10 transition-[border-color,background-color,color,transform] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-11 max-lg:h-11 max-lg:min-w-[44px] max-lg:min-h-[44px]"
               >
                 {socialIcons[link.name] || <ArrowUpRight className="w-3.5 h-3.5" />}
               </MagneticAnchor>

@@ -228,7 +228,7 @@ export function Contact() {
                   ref={(el) => {
                     letterRefs.current[i] = el;
                   }}
-                  className="inline-block transition-[font-weight] duration-75 will-change-[font-weight]"
+                  className="inline-block transition-[font-weight] duration-75"
                   style={{ fontWeight: 300 }}
                 >
                   {char === " " ? "\u00A0" : char}
@@ -245,7 +245,7 @@ export function Contact() {
           <div className="lg:col-span-5 space-y-6">
             <div
               onClick={copyEmail}
-              className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] space-y-3 max-lg:cursor-pointer max-lg:hover:bg-white/5 transition-colors"
+              className="p-6 sm:p-8 max-lg:p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-3 max-lg:cursor-pointer max-lg:hover:bg-white/5 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-widest text-white/70">
@@ -256,12 +256,12 @@ export function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="w-full text-left group flex items-center justify-between gap-3 p-3 -mx-3 rounded-xl hover:bg-white/5 transition-all focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[44px]"
+                className="w-full text-left group flex items-center justify-between gap-3 p-3 -mx-3 rounded-xl hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[44px]"
                 aria-label={`Copy email address ${contact.email}`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Mail className="w-5 h-5 text-white/50 group-hover:text-white transition-colors flex-shrink-0" />
-                  <span className="font-mono text-sm sm:text-base text-white font-semibold tracking-tight truncate">
+                  <span className="font-mono text-sm sm:text-base text-white font-semibold tracking-tight truncate max-lg:text-xs max-lg:whitespace-normal max-lg:break-all">
                     <DecodeText key={emailText} text={emailText} />
                   </span>
                 </div>
@@ -269,7 +269,7 @@ export function Contact() {
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02]">
+            <div className="p-6 sm:p-8 max-lg:p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
               <div className="flex gap-4 items-start">
                 <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/70 flex-shrink-0">
                   <MapPin className="w-4 h-4" />
@@ -289,7 +289,7 @@ export function Contact() {
               href="https://linkedin.com/in/yashshinde2"
               target="_blank"
               rel="noopener noreferrer"
-              className="block p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.04] transition-all group focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[44px]"
+              className="block p-6 sm:p-8 max-lg:p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.04] transition-colors group focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[44px]"
             >
               <div className="flex items-center justify-between">
                 <div className="flex gap-4 items-center">
@@ -431,7 +431,7 @@ export function Contact() {
                   disabled={isSubmitting || isSubmitted}
                   onMouseMove={handleSendMagneticMove}
                   onMouseLeave={handleSendMagneticLeave}
-                  className="w-full px-6 py-4 rounded-xl bg-white text-black hover:bg-white/90 disabled:bg-white/50 font-mono text-xs uppercase tracking-widest font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[52px]"
+                  className="w-full px-6 py-4 rounded-xl bg-white text-black hover:bg-white/90 disabled:bg-white/50 font-mono text-xs uppercase tracking-widest font-semibold transition-colors flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:min-h-[52px]"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
