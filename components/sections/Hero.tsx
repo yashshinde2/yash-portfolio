@@ -228,14 +228,14 @@ export function Hero() {
 
       <div
         ref={photoRef}
-        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] w-full max-lg:h-[clamp(420px,66svh,680px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
+        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] lg:h-[75vh] w-full max-lg:h-[clamp(420px,66svh,680px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
       >
         <div className="relative h-full w-full max-w-4xl flex items-end justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]">
           <BinaryPhoto
             src="/yash.png"
             mobileSrc="/yash-tight.png"
             alt={hero.name}
-            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] max-w-full max-lg:h-full max-lg:w-auto"
+            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] lg:w-[min(820px,54vw)] max-w-full max-lg:h-full max-lg:w-auto"
           />
         </div>
       </div>
