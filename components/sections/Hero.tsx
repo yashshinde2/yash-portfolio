@@ -153,20 +153,32 @@ export function Hero() {
       id="hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-screen min-h-[680px] w-full overflow-hidden bg-black text-white select-none flex flex-col justify-between pt-20 pb-8 px-6 sm:px-12 border-b border-white/10 max-lg:h-[100svh] max-lg:min-h-[580px] max-lg:pt-16 max-lg:pb-6 max-lg:px-4"
+      className="relative h-screen min-h-[680px] w-full overflow-hidden bg-black text-white select-none flex flex-col justify-between pt-20 pb-8 px-6 sm:px-12 border-b border-white/10 max-lg:h-[100svh] max-lg:min-h-[100svh] max-lg:pt-20 max-lg:pb-5 max-lg:px-5"
     >
       <BinaryTrail className="pointer-events-none absolute inset-0 z-[15] h-full w-full mix-blend-difference" />
 
-      <div className="relative z-30 flex items-center justify-between w-full font-mono text-xs uppercase tracking-widest text-white/70 pointer-events-none max-lg:text-[11px] max-lg:pt-[env(safe-area-inset-top)]">
-        <div>B.Tech CSE &apos;27</div>
-        <div className="tabular-nums">{istTime || "LIVE IST"}</div>
+      <div className="relative z-30 w-full pointer-events-none max-lg:pt-[env(safe-area-inset-top)]">
+        <div className="flex items-center justify-between w-full font-mono text-xs uppercase tracking-widest text-white/70 max-lg:text-[11px]">
+          <div>B.Tech CSE &apos;27</div>
+          <div className="tabular-nums">{istTime || "LIVE IST"}</div>
+        </div>
+        <div className="hidden max-lg:flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-widest text-white/55 mt-1">
+          <div className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+            <span>Kolhapur, IN</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span>Scroll</span>
+            <ArrowDown className="w-3 h-3" />
+          </div>
+        </div>
       </div>
 
       <div
         ref={textRef}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none"
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
       >
-        <div className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[clamp(2.75rem,14vw,18vw)] max-lg:leading-[0.85]">
+        <div className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]">
           <div className="overflow-hidden">
             {line1.map((char, i) => (
               <motion.span
@@ -207,23 +219,24 @@ export function Hero() {
 
       <div
         ref={photoRef}
-        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] w-full max-lg:h-[58vh]"
+        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] w-full max-lg:h-[clamp(380px,56svh,600px)] max-lg:max-h-[82svh]"
       >
         <div className="relative h-full w-full max-w-4xl flex items-end justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]">
           <BinaryPhoto
             src="/yash.png"
+            mobileSrc="/yash-tight.png"
             alt={hero.name}
-            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] max-w-full max-lg:w-[clamp(200px,60vw,520px)]"
+            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] max-w-full max-lg:h-full max-lg:w-auto"
           />
         </div>
       </div>
 
       <div
         ref={frontTextRef}
-        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none"
+        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
       >
         <div
-          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[clamp(2.75rem,14vw,18vw)] max-lg:leading-[0.85]"
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]"
           style={{
             WebkitTextStroke: "1px rgba(255, 255, 255, 0.35)",
             color: "transparent",
@@ -270,13 +283,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:text-lg max-lg:px-4 max-lg:text-center"
+          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:mt-4 max-lg:[@media(orientation:landscape)]:mt-2 max-lg:text-xl max-lg:px-4 max-lg:text-center"
         >
           {hero.headline}
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-25" />
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-25 max-lg:h-52" />
 
       <div className="relative z-40 w-full flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 pointer-events-none max-lg:pb-[calc(max(0.5rem,env(safe-area-inset-bottom)))] max-lg:gap-4">
         <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 max-lg:hidden">

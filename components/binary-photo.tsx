@@ -1,9 +1,9 @@
 "use client"
 import { useEffect, useRef } from "react"
 
-type Props = { src: string; alt: string; className?: string; radius?: number; cellW?: number; cellH?: number }
+type Props = { src: string; mobileSrc?: string; alt: string; className?: string; radius?: number; cellW?: number; cellH?: number }
 
-export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9, cellH = 14 }: Props) {
+export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160, cellW = 9, cellH = 14 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -17,6 +17,7 @@ export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9,
     const touch = !matchMedia("(hover: hover) and (pointer: fine)").matches
 
     let cols = 0, rows = 0, w = 0, h = 0
+    let lastSrc = ""
     let lum = new Float32Array(0)
     let alpha = new Float32Array(0)
     let heat = new Float32Array(0)
@@ -27,7 +28,8 @@ export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9,
     const t0 = performance.now()
 
     const build = () => {
-      if (!img.complete || !img.clientWidth) return
+      if (!img.complete || !img.clientWidth || !img.clientHeight) return
+      lastSrc = img.currentSrc || img.src
       const dpr = Math.min(devicePixelRatio || 1, 2)
       w = img.clientWidth
       h = img.clientHeight
@@ -133,7 +135,14 @@ export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9,
     }
 
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting })
-    const ro = new ResizeObserver(build)
+    const ro = new ResizeObserver(() => {
+      if ((img.currentSrc || img.src) !== lastSrc || img.clientWidth !== w || img.clientHeight !== h) build()
+    })
+    const mq = matchMedia("(max-width: 1023.98px)")
+    const onMq = () => {
+      if (img.complete) build()
+    }
+    mq.addEventListener("change", onMq)
     io.observe(wrap)
     ro.observe(img)
     img.addEventListener("load", build)
@@ -149,6 +158,7 @@ export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9,
 
     return () => {
       cancelAnimationFrame(raf)
+      mq.removeEventListener("change", onMq)
       io.disconnect()
       ro.disconnect()
       img.removeEventListener("load", build)
@@ -157,11 +167,18 @@ export function BinaryPhoto({ src, alt, className = "", radius = 160, cellW = 9,
       wrap.removeEventListener("pointerleave", onLeave)
       wrap.removeEventListener("pointerdown", onDown)
     }
-  }, [radius, cellW, cellH])
+  }, [radius, cellW, cellH, src, mobileSrc])
 
   return (
     <div ref={wrapRef} data-cursor="binary" className={`relative select-none ${className}`}>
-      <img ref={imgRef} src={src} alt={alt} draggable={false} className="block h-auto w-full" />
+      {mobileSrc ? (
+        <picture className="contents">
+          <source media="(max-width: 1023.98px)" srcSet={mobileSrc} />
+          <img ref={imgRef} src={src} alt={alt} draggable={false} className="block h-auto w-full max-lg:h-full max-lg:w-auto" />
+        </picture>
+      ) : (
+        <img ref={imgRef} src={src} alt={alt} draggable={false} className="block h-auto w-full" />
+      )}
       <canvas ref={canvasRef} className="pointer-events-none absolute left-0 top-0" />
     </div>
   )
