@@ -92,29 +92,33 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
       if (!cols) return
       if (touch || reduce) {
         const t = (now - t0) / 1000
-        tx = w * (0.5 + 0.3 * Math.sin(t * 0.7))
-        ty = h * (0.45 + 0.28 * Math.sin(t * 1.1 + 1))
+        tx = w * (0.5 + 0.28 * Math.sin(t * 0.22))
+        ty = h * (0.48 + 0.26 * Math.sin(t * 0.32 + 1))
         hover = !reduce
       }
-      x += (tx - x) * 0.2
-      y += (ty - y) * 0.2
+      const ease = touch ? 0.06 : 0.2
+      x += (tx - x) * ease
+      y += (ty - y) * ease
       ctx.clearRect(0, 0, w, h)
       const rp = ripple >= 0 ? now - ripple : -1
       if (rp > 900) ripple = -1
       const rad = rp >= 0 ? (rp / 900) * Math.max(w, h) * 0.7 : 0
+      const effRadius = touch ? Math.min(radius, Math.max(70, w * 0.38)) : radius
+      const decay = touch ? 0.95 : 0.93
+      const flipRate = touch ? 0.015 : 0.05
 
       for (let j = 0; j < rows; j++) {
         const cy = j * cellH + cellH / 2
         for (let i = 0; i < cols; i++) {
           const k = j * cols + i
           const cx = i * cellW + cellW / 2
-          let hv = heat[k] * 0.93
+          let hv = heat[k] * decay
           if (hover) {
             const dx = cx - x
             const dy = cy - y
             const d = Math.sqrt(dx * dx + dy * dy)
-            if (d < radius) {
-              const f = 1 - d / radius
+            if (d < effRadius) {
+              const f = 1 - d / effRadius
               hv = Math.max(hv, f * f * (3 - 2 * f))
             }
           }
@@ -126,10 +130,12 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
           }
           heat[k] = hv
           if (hv < 0.03 || alpha[k] <= 0.5) continue
-          if (Math.random() < 0.05) bits[k] ^= 1
-          ctx.fillStyle = `rgba(0,0,0,${hv * 0.72})`
+          if (Math.random() < flipRate) bits[k] ^= 1
+          const bgAlpha = touch ? hv * 0.55 : hv * 0.72
+          const fgAlpha = touch ? hv * (0.35 + 0.45 * lum[k]) : hv * (0.45 + 0.55 * lum[k])
+          ctx.fillStyle = `rgba(0,0,0,${bgAlpha})`
           ctx.fillRect(i * cellW, j * cellH, cellW, cellH)
-          ctx.fillStyle = `rgba(255,255,255,${hv * (0.45 + 0.55 * lum[k])})`
+          ctx.fillStyle = `rgba(255,255,255,${fgAlpha})`
           ctx.fillText(bits[k] ? "1" : "0", cx, cy)
         }
       }

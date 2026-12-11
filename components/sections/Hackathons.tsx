@@ -37,6 +37,7 @@ interface Particle {
 export function Hackathons() {
   const { hackathons } = portfolioData;
   const containerRef = useRef<HTMLDivElement>(null);
+  const trackWrapRef = useRef<HTMLDivElement>(null);
   const desktopPathRef = useRef<SVGPathElement>(null);
   const mobilePathRef = useRef<SVGPathElement>(null);
   const dotRef = useRef<SVGCircleElement>(null);
@@ -47,6 +48,7 @@ export function Hackathons() {
   const [particles, setParticles] = useState<Particle[]>([]);
   const particlesRef = useRef<Particle[]>([]);
   const [activeLap, setActiveLap] = useState<number>(0);
+  const activeLapRef = useRef<number>(0);
 
   const totalLaps = hackathons.length;
 
@@ -68,7 +70,8 @@ export function Hackathons() {
 
     const isMobile = window.innerWidth < 1024;
     const path = isMobile ? mobilePathRef.current : desktopPathRef.current;
-    if (!path || !containerRef.current) return;
+    const trackEl = trackWrapRef.current;
+    if (!path || !trackEl) return;
 
     const totalLength = path.getTotalLength();
     path.style.strokeDasharray = `${totalLength}`;
@@ -90,10 +93,10 @@ export function Hackathons() {
     };
 
     const trigger = ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top 65%",
+      trigger: trackEl,
+      start: "top 75%",
       end: "bottom 75%",
-      scrub: 0.3,
+      scrub: 0.25,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const progress = Math.min(Math.max(self.progress, 0), 1);
@@ -113,7 +116,7 @@ export function Hackathons() {
         }
 
         const now = performance.now();
-        if (now - lastEmit > 75) {
+        if (now - lastEmit > 90) {
           lastEmit = now;
           particlesRef.current.push({
             id: Math.random(),
@@ -128,8 +131,11 @@ export function Hackathons() {
           }
         }
 
-        const currentLapIndex = Math.floor(progress * totalLaps);
-        setActiveLap(Math.min(currentLapIndex, totalLaps - 1));
+        const nextLap = Math.min(Math.floor(progress * totalLaps), totalLaps - 1);
+        if (nextLap !== activeLapRef.current) {
+          activeLapRef.current = nextLap;
+          setActiveLap(nextLap);
+        }
       },
     });
 
@@ -139,20 +145,26 @@ export function Hackathons() {
       const isLeft = idx % 2 === 0;
       const tween = gsap.fromTo(
         card,
-        {
-          clipPath: isLeft ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
-          x: isLeft ? -40 : 40,
-          opacity: 0,
-        },
+        isMobile
+          ? {
+              y: 24,
+              opacity: 0,
+            }
+          : {
+              clipPath: isLeft ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)",
+              x: isLeft ? -28 : 28,
+              opacity: 0,
+            },
         {
           clipPath: "inset(0 0% 0 0)",
           x: 0,
+          y: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.65,
           ease: "power3.out",
           scrollTrigger: {
             trigger: card,
-            start: "top 85%",
+            start: "top 88%",
             once: true,
             invalidateOnRefresh: true,
             onEnter: () => {
@@ -239,7 +251,7 @@ export function Hackathons() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto relative lg:min-h-[1760px]">
+      <div ref={trackWrapRef} className="max-w-6xl mx-auto relative lg:min-h-[1760px]">
         <svg
           viewBox="0 0 800 1650"
           className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10"
