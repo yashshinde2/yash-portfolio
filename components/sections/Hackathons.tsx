@@ -313,7 +313,7 @@ export function Hackathons() {
 
         <svg
           viewBox="0 0 48 1650"
-          className="lg:hidden absolute left-0 top-0 bottom-28 w-12 pointer-events-none z-10"
+          className="lg:hidden absolute left-0 top-0 w-12 h-[calc(100%-6.5rem)] pointer-events-none z-10"
           preserveAspectRatio="none"
         >
           <path
