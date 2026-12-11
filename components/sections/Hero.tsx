@@ -182,11 +182,11 @@ export function Hero() {
 
       <div
         ref={textRef}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[14svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[calc(132px+env(safe-area-inset-top))] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <h1
           aria-label={hero.name}
-          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] md:max-lg:text-[min(22vw,24svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(26vw,19svh)] md:max-lg:text-[min(22vw,22svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
         >
           <span aria-hidden="true" className="block overflow-hidden">
             {line1.map((char, i) => (
@@ -228,7 +228,7 @@ export function Hero() {
 
       <div
         ref={photoRef}
-        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] lg:h-[75vh] w-full max-lg:h-[clamp(400px,64svh,640px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
+        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] lg:h-[75vh] w-full max-lg:h-[clamp(360px,59svh,620px)] md:max-lg:h-[60svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
       >
         <div className="relative h-full w-full max-w-4xl flex items-end justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]">
           <BinaryPhoto
@@ -242,11 +242,11 @@ export function Hero() {
 
       <div
         ref={frontTextRef}
-        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[14svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
+        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[calc(132px+env(safe-area-inset-top))] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <div
           aria-hidden="true"
-          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(27vw,22svh)] md:max-lg:text-[min(22vw,24svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(26vw,19svh)] md:max-lg:text-[min(22vw,22svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
           style={{
             WebkitTextStroke: "1px rgba(255, 255, 255, 0.35)",
             color: "transparent",
