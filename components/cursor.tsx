@@ -23,7 +23,7 @@ export function Cursor() {
       qy(e.clientY)
     }
     const onOver = (e: PointerEvent) => {
-      const hit = (e.target as HTMLElement).closest("a,button,[role=button],input,textarea,[data-cursor]")
+      const hit = (e.target as HTMLElement).closest("a,button,[role=button],input,textarea")
       gsap.to(el, { width: hit ? 52 : 10, height: hit ? 52 : 10, duration: 0.3, ease: "power3.out" })
     }
     const onDown = () => gsap.to(el, { scale: 0.8, duration: 0.15 })

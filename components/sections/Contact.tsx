@@ -219,8 +219,6 @@ export function Contact() {
             <h2
               id="contact-heading"
               ref={headlineRef}
-              data-cursor="view"
-              data-cursor-label="BUILD"
               className="font-sans text-6xl sm:text-8xl md:text-9xl lg:text-[11vw] tracking-tighter uppercase leading-[0.88] text-white select-none max-lg:text-[clamp(2.5rem,10vw,6rem)] max-lg:leading-[0.9] max-lg:break-words"
             >
               {titleChars.map((char, i) => (
@@ -262,7 +260,7 @@ export function Contact() {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Mail className="w-5 h-5 text-white/50 group-hover:text-white transition-colors flex-shrink-0" />
-                  <span className="font-mono text-sm sm:text-base text-white font-semibold tracking-tight truncate max-lg:text-xs max-lg:whitespace-normal max-lg:break-all">
+                  <span className="font-mono text-sm sm:text-base lg:max-xl:text-xs text-white font-semibold tracking-tight truncate max-lg:text-xs max-lg:whitespace-normal max-lg:break-all">
                     <DecodeText key={emailText} text={emailText} />
                   </span>
                 </div>

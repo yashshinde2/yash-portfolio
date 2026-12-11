@@ -198,7 +198,7 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
   }, [radius, cellW, cellH, src, mobileSrc])
 
   return (
-    <div ref={wrapRef} data-cursor="binary" className={`relative select-none ${className}`}>
+    <div ref={wrapRef} className={`relative select-none ${className}`}>
       {mobileProps ? (
         <picture className="contents">
           <source media="(max-width: 1023.98px)" srcSet={mobileProps.srcSet || mobileProps.src} />

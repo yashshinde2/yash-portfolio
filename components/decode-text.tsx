@@ -94,8 +94,11 @@ export function DecodeText({ text, className, duration = 0.9, on = "scroll" }: P
   }, [text, duration, on])
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
-      {text}
+    <span className={`relative inline-block ${className || ""}`} aria-label={text}>
+      <span aria-hidden="true" className="invisible">{text}</span>
+      <span ref={ref} aria-hidden="true" className="absolute inset-0">
+        {text}
+      </span>
     </span>
   )
 }

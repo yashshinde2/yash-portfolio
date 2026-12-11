@@ -155,7 +155,6 @@ export function Hero() {
   return (
     <section
       data-hero
-      data-cursor="binary"
       id="hero"
       aria-label="Hero"
       onMouseMove={handleMouseMove}
@@ -167,7 +166,7 @@ export function Hero() {
       <div className="relative z-30 w-full pointer-events-none max-lg:pt-[env(safe-area-inset-top)]">
         <div className="flex items-center justify-between w-full font-mono text-xs uppercase tracking-widest text-white/70 max-lg:text-[11px]">
           <div>B.Tech CSE &apos;27</div>
-          <div className="tabular-nums">{istTime || "LIVE IST"}</div>
+          <div className="tabular-nums min-w-[12ch] text-right">{istTime || "LIVE IST"}</div>
         </div>
         <div className="hidden max-lg:flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-widest text-white/55 mt-1">
           <div className="flex items-center gap-1.5">
