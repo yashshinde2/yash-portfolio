@@ -183,11 +183,11 @@ export function Hero() {
 
       <div
         ref={textRef}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[22svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <h1
           aria-label={hero.name}
-          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]"
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] md:max-lg:text-[min(22vw,24svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
         >
           <span aria-hidden="true" className="block overflow-hidden">
             {line1.map((char, i) => (
@@ -229,7 +229,7 @@ export function Hero() {
 
       <div
         ref={photoRef}
-        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] w-full max-lg:h-[clamp(380px,56svh,600px)] max-lg:max-h-[82svh]"
+        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] w-full max-lg:h-[clamp(420px,66svh,680px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
       >
         <div className="relative h-full w-full max-w-4xl flex items-end justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]">
           <BinaryPhoto
@@ -243,11 +243,11 @@ export function Hero() {
 
       <div
         ref={frontTextRef}
-        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
+        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[22svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <div
           aria-hidden="true"
-          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]"
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(27vw,22svh)] md:max-lg:text-[min(22vw,24svh)] max-lg:[@media(orientation:landscape)]:text-[min(16vw,18svh)] max-lg:leading-[0.84]"
           style={{
             WebkitTextStroke: "1px rgba(255, 255, 255, 0.35)",
             color: "transparent",
@@ -294,28 +294,28 @@ export function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:mt-4 max-lg:[@media(orientation:landscape)]:mt-2 max-lg:text-xl max-lg:px-4 max-lg:text-center"
+          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:mt-[12svh] md:max-lg:mt-[9svh] max-lg:[@media(orientation:landscape)]:mt-2 max-lg:text-xl max-lg:px-4 max-lg:text-center"
         >
           {hero.headline}
         </motion.div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-25 max-lg:h-52" />
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-25 max-lg:h-44" />
 
-      <div className="relative z-40 w-full flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 pointer-events-none max-lg:pb-[calc(max(0.5rem,env(safe-area-inset-bottom)))] max-lg:gap-4">
+      <div className="relative z-40 w-full flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 pointer-events-none max-lg:pb-[calc(max(0.5rem,env(safe-area-inset-bottom)))] max-lg:gap-3">
         <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 max-lg:hidden">
           <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
           <span>Kolhapur, IN</span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 max-lg:w-full max-lg:flex-col">
-          <div className="flex items-center justify-center gap-3 max-lg:w-full max-lg:flex-col min-[480px]:max-lg:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-3 max-lg:w-full max-lg:flex-col max-lg:gap-2.5">
+          <div className="flex items-center justify-center gap-3 max-lg:grid max-lg:grid-cols-2 max-lg:gap-[10px] max-lg:w-full md:max-lg:max-w-[520px]">
             <MagneticAnchor
               href="#projects"
-              className="pointer-events-auto px-6 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-[background-color,transform] flex items-center justify-center gap-1.5 max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
+              className="pointer-events-auto px-6 py-3 rounded-full bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-[background-color,transform] flex items-center justify-center gap-1.5 max-lg:w-full max-lg:h-12 max-lg:min-h-[48px] max-lg:px-2 max-lg:py-0 max-lg:text-[11px] max-lg:tracking-wider max-lg:whitespace-nowrap"
             >
               <span>View Projects</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </MagneticAnchor>
 
             <MagneticAnchor
@@ -324,14 +324,14 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               ariaLabel="Download Yash Shinde Resume PDF"
-              className="pointer-events-auto px-6 py-3 rounded-full border border-white/20 text-white font-mono text-xs uppercase tracking-widest hover:border-white hover:bg-white/10 transition-[border-color,background-color,transform] flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:min-[480px]:w-auto max-lg:min-h-[44px]"
+              className="pointer-events-auto px-6 py-3 rounded-full border border-white/20 text-white font-mono text-xs uppercase tracking-widest hover:border-white hover:bg-white/10 transition-[border-color,background-color,transform] flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:h-12 max-lg:min-h-[48px] max-lg:px-2 max-lg:py-0 max-lg:text-[11px] max-lg:tracking-wider max-lg:whitespace-nowrap"
             >
               <span>Download Resume</span>
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 shrink-0" />
             </MagneticAnchor>
           </div>
 
-          <div className="flex items-center gap-1 pl-2 max-lg:pt-1 max-lg:pl-0">
+          <div className="flex items-center gap-1 pl-2 max-lg:pt-0 max-lg:pl-0 max-lg:gap-2">
             {social.map((link) => {
               const isExternal = link.url.startsWith("http");
               return (
