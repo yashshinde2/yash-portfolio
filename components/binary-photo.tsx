@@ -93,7 +93,7 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
       if (touch || reduce) {
         const t = (now - t0) / 1000
         tx = w * (0.5 + 0.28 * Math.sin(t * 0.22))
-        ty = h * (0.48 + 0.26 * Math.sin(t * 0.32 + 1))
+        ty = h * (0.62 + 0.16 * Math.sin(t * 0.32 + 1))
         hover = !reduce
       }
       const ease = touch ? 0.06 : 0.2
@@ -129,6 +129,7 @@ export function BinaryPhoto({ src, mobileSrc, alt, className = "", radius = 160,
             if (diff < 50) hv = Math.max(hv, (1 - diff / 50) * 0.95)
           }
           heat[k] = hv
+          if (touch && cy < h * 0.32) continue
           if (hv < 0.03 || alpha[k] <= 0.5) continue
           if (Math.random() < flipRate) bits[k] ^= 1
           const bgAlpha = touch ? hv * 0.55 : hv * 0.72

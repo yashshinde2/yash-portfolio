@@ -182,7 +182,7 @@ export function Hero() {
 
       <div
         ref={textRef}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[22svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[14svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <h1
           aria-label={hero.name}
@@ -228,21 +228,21 @@ export function Hero() {
 
       <div
         ref={photoRef}
-        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] lg:h-[75vh] w-full max-lg:h-[clamp(420px,66svh,680px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
+        className="absolute bottom-0 inset-x-0 z-20 pointer-events-none flex justify-center items-end h-[55vh] lg:h-[75vh] w-full max-lg:h-[clamp(400px,64svh,640px)] md:max-lg:h-[62svh] max-lg:[@media(orientation:landscape)]:h-[82svh]"
       >
         <div className="relative h-full w-full max-w-4xl flex items-end justify-center pointer-events-none [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]">
           <BinaryPhoto
             src="/yash.png"
             mobileSrc="/yash-tight.png"
             alt={hero.name}
-            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] lg:w-[min(820px,54vw)] max-w-full max-lg:h-full max-lg:w-auto"
+            className="pointer-events-auto filter grayscale contrast-[1.15] w-[min(520px,88vw)] lg:w-[min(820px,54vw)] max-w-full max-lg:h-full max-lg:w-auto max-lg:brightness-[1.06]"
           />
         </div>
       </div>
 
       <div
         ref={frontTextRef}
-        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[22svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
+        className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:justify-start max-lg:pt-[14svh] max-lg:[@media(orientation:landscape)]:pt-[14svh]"
       >
         <div
           aria-hidden="true"
@@ -293,7 +293,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:mt-[12svh] md:max-lg:mt-[9svh] max-lg:[@media(orientation:landscape)]:mt-2 max-lg:text-xl max-lg:px-4 max-lg:text-center"
+          className="mt-4 font-serif italic text-xl sm:text-3xl md:text-4xl text-white/90 font-normal tracking-wide pointer-events-none max-lg:absolute max-lg:inset-x-0 max-lg:bottom-[142px] md:max-lg:bottom-[154px] max-lg:mt-0 max-lg:[@media(orientation:landscape)]:static max-lg:[@media(orientation:landscape)]:mt-2 max-lg:text-xl max-lg:px-4 max-lg:text-center"
         >
           {hero.headline}
         </motion.div>
