@@ -100,10 +100,11 @@ export function Footer() {
           {duplicated.map((item, idx) => (
             <div
               key={`${item}-${idx}`}
+              aria-hidden={idx >= tickerItems.length ? true : undefined}
               className="flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-white/70"
             >
               <span>{item}</span>
-              <span className="text-white/30">✦</span>
+              <span aria-hidden="true" className="text-white/30">✦</span>
             </div>
           ))}
         </div>

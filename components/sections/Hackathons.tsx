@@ -216,7 +216,9 @@ export function Hackathons() {
   const mobileD = "M 24 0 L 24 1650";
 
   return (
-    <div
+    <section
+      id="hackathons"
+      aria-labelledby="hackathons-heading"
       ref={containerRef}
       className="py-24 sm:py-36 px-4 sm:px-8 lg:px-16 border-b border-white/10 bg-black text-white relative overflow-hidden max-lg:py-20 max-lg:px-5"
     >
@@ -224,10 +226,12 @@ export function Hackathons() {
         <div className="font-mono text-xs uppercase tracking-widest text-white/70">
           <DecodeText text="[ 04 // HACKATHONS & EXPERIENCE ]" />
         </div>
-        <DecodeText
-          text="GRAND PRIX // COMPETITIONS"
+        <h2
+          id="hackathons-heading"
           className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tighter uppercase font-sans text-white block max-lg:text-3xl"
-        />
+        >
+          <DecodeText text="GRAND PRIX // COMPETITIONS" />
+        </h2>
         <div className="flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-widest text-white/70 max-lg:flex-col max-lg:gap-1.5">
           <span>Circuit Telemetry</span>
           <span className="max-lg:hidden">✦</span>
@@ -435,6 +439,6 @@ export function Hackathons() {
           <span>Finish Line // Sector Completed</span>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

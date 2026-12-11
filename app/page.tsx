@@ -50,9 +50,16 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/60 max-lg:backdrop-blur-none max-lg:bg-black/85 border-b border-white/10 max-lg:pt-[env(safe-area-inset-top)]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 py-4 max-lg:px-5 max-lg:py-3.5">
+    <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:font-mono focus:text-xs focus:uppercase focus:rounded"
+      >
+        Skip to content
+      </a>
+
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/60 max-lg:backdrop-blur-none max-lg:bg-black/85 border-b border-white/10 max-lg:pt-[env(safe-area-inset-top)]">
+        <nav aria-label="Primary" className="max-w-7xl mx-auto px-6 sm:px-12 py-4 max-lg:px-5 max-lg:py-3.5">
           <div className="flex justify-between items-center">
             <a href="#" className="flex items-center gap-3 group max-lg:min-h-[44px] max-lg:min-w-[44px]">
               <span className="font-mono text-sm font-bold tracking-widest uppercase text-white group-hover:text-white/80 transition-colors">
@@ -109,8 +116,8 @@ export default function Home() {
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -188,18 +195,20 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      <Hero />
-      <About />
-      <GiantSkillsMarquee />
-      <Projects />
-      <Hackathons />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <GiantSkillsMarquee />
+        <Projects />
+        <Hackathons />
+        <Contact />
+      </main>
       <Footer />
 
       <CommandPalette
         open={commandPaletteOpen}
         setOpen={setCommandPaletteOpen}
       />
-    </main>
+    </div>
   );
 }

@@ -208,7 +208,7 @@ export function Contact() {
   };
 
   return (
-    <div className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white relative max-lg:py-20 max-lg:px-5">
+    <section id="contact" aria-labelledby="contact-heading" className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white relative max-lg:py-20 max-lg:px-5">
       <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 max-lg:space-y-12">
         <div>
           <div className="font-mono text-xs uppercase tracking-widest text-white/70 mb-4">
@@ -217,6 +217,7 @@ export function Contact() {
 
           <div className="space-y-4">
             <h2
+              id="contact-heading"
               ref={headlineRef}
               data-cursor="view"
               data-cursor-label="BUILD"
@@ -469,6 +470,6 @@ export function Contact() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </section>
   );
 }

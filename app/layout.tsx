@@ -35,38 +35,61 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Yash Sandeep Shinde - Computer Science Engineer",
+  title: "Yash Sandeep Shinde | Software Engineer",
   description:
     "B.Tech Computer Science and Engineering student at D. Y. Patil School of Engineering and Management, Kolhapur. Java and C++ developer, hackathon winner and open-source contributor.",
   metadataBase: new URL("https://yash-shinde.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Yash Sandeep Shinde - Computer Science Engineer",
+    title: "Yash Sandeep Shinde | Software Engineer",
     description:
       "B.Tech Computer Science and Engineering student at D. Y. Patil School of Engineering and Management, Kolhapur. Java and C++ developer, hackathon winner and open-source contributor.",
     url: "https://yash-shinde.vercel.app",
     siteName: "Yash Sandeep Shinde Portfolio",
-    images: [
-      {
-        url: "https://yash-shinde.vercel.app/yash.png",
-        width: 720,
-        height: 960,
-        alt: "Yash Sandeep Shinde - Monochrome Portrait",
-      },
-    ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yash Sandeep Shinde - Computer Science Engineer",
+    title: "Yash Sandeep Shinde | Software Engineer",
     description:
       "B.Tech Computer Science and Engineering student at D. Y. Patil School of Engineering and Management, Kolhapur. Java and C++ developer, hackathon winner and open-source contributor.",
-    images: ["https://yash-shinde.vercel.app/yash.png"],
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Yash Sandeep Shinde",
+  url: "https://yash-shinde.vercel.app",
+  image: "https://yash-shinde.vercel.app/yash.png",
+  jobTitle: "Software Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kolhapur",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "D. Y. Patil School of Engineering and Management",
+  },
+  knowsAbout: [
+    "Java",
+    "C++",
+    "Data Structures and Algorithms",
+    "Open Source",
+  ],
+  sameAs: [
+    "https://github.com/yashshinde2",
+    "https://linkedin.com/in/yashshinde2",
+  ],
 };
 
 export default function RootLayout({
@@ -80,6 +103,10 @@ export default function RootLayout({
       className={`${interTight.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} bg-black text-white dark`}
     >
       <body className="bg-black text-white antialiased font-sans selection:bg-white selection:text-black min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ScrollProgress />
         <Preloader />
         <Cursor />

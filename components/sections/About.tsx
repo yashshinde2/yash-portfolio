@@ -102,12 +102,12 @@ export function About() {
   };
 
   return (
-    <div id="about" className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white max-lg:py-20 max-lg:px-5">
+    <section id="about" aria-labelledby="about-heading" className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white max-lg:py-20 max-lg:px-5">
       <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 max-lg:space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 max-lg:pb-4 max-lg:gap-2">
-          <div className="font-mono text-xs uppercase tracking-widest text-white/70">
+          <h2 id="about-heading" className="font-mono text-xs uppercase tracking-widest text-white/70">
             <DecodeText text="[ 01 // ABOUT ]" />
-          </div>
+          </h2>
           <div className="font-mono text-xs uppercase tracking-widest text-white/70">
             Profile • Kolhapur, India
           </div>
@@ -122,14 +122,14 @@ export function About() {
               const isFirst = i === 0;
               const isLast = i === statementWords.length - 1;
               return (
-                <span
-                  key={`${word}-${i}`}
-                  className={`quote-word inline-block ${
-                    isLast ? "" : "mr-[0.25em]"
-                  }`}
-                  style={{ opacity: 0.15 }}
-                >
-                  {isFirst ? `“${word}` : isLast ? `${word}”` : word}
+                <span key={`${word}-${i}`}>
+                  <span
+                    className="quote-word inline-block"
+                    style={{ opacity: 0.15 }}
+                  >
+                    {isFirst ? `“${word}` : isLast ? `${word}”` : word}
+                  </span>
+                  {!isLast && " "}
                 </span>
               );
             })}
@@ -200,6 +200,6 @@ export function About() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

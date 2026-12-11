@@ -146,11 +146,18 @@ export function Hero() {
     Email: <Mail className="w-4 h-4" />,
   };
 
+  const socialAriaLabels: Record<string, string> = {
+    GitHub: "GitHub profile",
+    LinkedIn: "LinkedIn profile",
+    Email: "Send email",
+  };
+
   return (
     <section
       data-hero
       data-cursor="binary"
       id="hero"
+      aria-label="Hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative h-screen min-h-[680px] w-full overflow-hidden bg-black text-white select-none flex flex-col justify-between pt-20 pb-8 px-6 sm:px-12 border-b border-white/10 max-lg:h-[100svh] max-lg:min-h-[100svh] max-lg:pt-20 max-lg:pb-5 max-lg:px-5"
@@ -178,8 +185,11 @@ export function Hero() {
         ref={textRef}
         className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
       >
-        <div className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]">
-          <div className="overflow-hidden">
+        <h1
+          aria-label={hero.name}
+          className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] text-white max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]"
+        >
+          <span aria-hidden="true" className="block overflow-hidden">
             {line1.map((char, i) => (
               <motion.span
                 key={`l1-${i}`}
@@ -195,9 +205,9 @@ export function Hero() {
                 {char}
               </motion.span>
             ))}
-          </div>
+          </span>
 
-          <div className="overflow-hidden">
+          <span aria-hidden="true" className="block overflow-hidden">
             {line2.map((char, i) => (
               <motion.span
                 key={`l2-${i}`}
@@ -213,8 +223,8 @@ export function Hero() {
                 {char}
               </motion.span>
             ))}
-          </div>
-        </div>
+          </span>
+        </h1>
       </div>
 
       <div
@@ -236,6 +246,7 @@ export function Hero() {
         className="absolute inset-0 z-30 flex flex-col items-center justify-center pointer-events-none max-lg:pb-[12svh] max-lg:[@media(orientation:landscape)]:pb-[28svh]"
       >
         <div
+          aria-hidden="true"
           className="text-center font-sans font-black tracking-[-0.04em] uppercase leading-[0.84] text-[18vw] pointer-events-none max-lg:text-[min(27vw,22svh)] max-lg:leading-[0.84]"
           style={{
             WebkitTextStroke: "1px rgba(255, 255, 255, 0.35)",
@@ -321,16 +332,21 @@ export function Hero() {
           </div>
 
           <div className="flex items-center gap-1 pl-2 max-lg:pt-1 max-lg:pl-0">
-            {social.map((link) => (
-              <MagneticAnchor
-                key={link.name}
-                href={link.url}
-                ariaLabel={link.name}
-                className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/10 transition-[border-color,background-color,color,transform] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-11 max-lg:h-11 max-lg:min-w-[44px] max-lg:min-h-[44px]"
-              >
-                {socialIcons[link.name] || <ArrowUpRight className="w-3.5 h-3.5" />}
-              </MagneticAnchor>
-            ))}
+            {social.map((link) => {
+              const isExternal = link.url.startsWith("http");
+              return (
+                <MagneticAnchor
+                  key={link.name}
+                  href={link.url}
+                  ariaLabel={socialAriaLabels[link.name] || link.name}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-white hover:bg-white/10 transition-[border-color,background-color,color,transform] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-11 max-lg:h-11 max-lg:min-w-[44px] max-lg:min-h-[44px]"
+                >
+                  {socialIcons[link.name] || <ArrowUpRight className="w-3.5 h-3.5" />}
+                </MagneticAnchor>
+              );
+            })}
           </div>
         </div>
 

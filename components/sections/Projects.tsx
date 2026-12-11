@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/lib/portfolio-data";
@@ -120,16 +119,18 @@ export function Projects() {
   };
 
   return (
-    <div className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white relative max-lg:py-20 max-lg:px-5">
+    <section id="projects" aria-labelledby="projects-heading" className="py-24 sm:py-36 px-6 sm:px-12 lg:px-20 border-b border-white/10 bg-black text-white relative max-lg:py-20 max-lg:px-5">
       <div className="max-w-7xl mx-auto mb-16 sm:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8 max-lg:mb-12 max-lg:pb-6">
         <div>
           <div className="font-mono text-xs uppercase tracking-widest text-white/70 mb-3">
             <DecodeText text="[ 03 // PROJECTS ]" />
           </div>
-          <DecodeText
-            text="SELECTED WORKS"
+          <h2
+            id="projects-heading"
             className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tighter uppercase font-sans text-white block max-lg:text-3xl"
-          />
+          >
+            <DecodeText text="SELECTED WORKS" />
+          </h2>
         </div>
 
         <p className="text-white/60 font-sans text-base max-w-md font-light leading-relaxed max-lg:text-sm">
@@ -155,6 +156,15 @@ export function Projects() {
             >
               <div
                 onClick={() => toggleExpand(project.id)}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleExpand(project.id);
+                  }
+                }}
                 data-cursor="view"
                 data-cursor-label="VIEW"
                 className="relative cursor-pointer py-8 sm:py-12 px-4 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-xl sm:rounded-2xl overflow-hidden transition-colors duration-300 max-lg:py-5 max-lg:px-3 max-lg:flex-row max-lg:items-center max-lg:gap-3 max-lg:min-h-[56px]"
@@ -193,15 +203,17 @@ export function Projects() {
                 </div>
               </div>
 
-              <AnimatePresence>
-                {isExpanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden bg-white/[0.03] rounded-2xl my-4 border border-white/10"
-                  >
+              <div
+                aria-hidden={!isExpanded}
+                inert={!isExpanded ? true : undefined}
+                className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isExpanded
+                    ? "grid-rows-[1fr] opacity-100 my-4"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="bg-white/[0.03] rounded-2xl border border-white/10">
                     <div className="p-6 sm:p-10 space-y-8 max-lg:p-5 max-lg:space-y-6">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-lg:flex max-lg:flex-col max-lg:gap-6">
                         <div className="lg:col-span-8 space-y-6 max-lg:space-y-4">
@@ -273,16 +285,16 @@ export function Projects() {
                               data-cursor-label="GITHUB"
                               className="inline-flex items-center justify-between px-6 py-4 rounded-xl bg-white text-black font-mono text-xs uppercase tracking-widest font-semibold hover:bg-white/90 transition-[background-color,transform] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none max-lg:w-full max-lg:py-3.5 max-lg:min-h-[44px]"
                             >
-                              <span>View on GitHub</span>
+                              <span>View {project.title} on GitHub</span>
                               <ArrowUpRight className="w-4 h-4" />
                             </a>
                           )}
                         </div>
                       </div>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+                </div>
+              </div>
             </div>
           );
         })}
@@ -338,6 +350,6 @@ export function Projects() {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
