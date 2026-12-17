@@ -43,29 +43,34 @@ export async function POST(req: NextRequest) {
 
     const apiKey = process.env.RESEND_API_KEY;
 
-    if (apiKey) {
-      const resendRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: "Portfolio Contact <onboarding@resend.dev>",
-          to: ["yashysshinde@gmail.com"],
-          reply_to: email,
-          subject: `Portfolio Inquiry from ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-        }),
-      });
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "Email delivery is not configured (missing RESEND_API_KEY). Please email yashysshinde@gmail.com directly." },
+        { status: 503 }
+      );
+    }
 
-      if (!resendRes.ok) {
-        const errorData = await resendRes.json();
-        return NextResponse.json(
-          { error: errorData?.message || "Failed to deliver email." },
-          { status: 502 }
-        );
-      }
+    const resendRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Portfolio Contact <onboarding@resend.dev>",
+        to: ["yashysshinde@gmail.com"],
+        reply_to: email,
+        subject: `Portfolio Inquiry from ${name}`,
+        text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      }),
+    });
+
+    if (!resendRes.ok) {
+      const errorData = await resendRes.json();
+      return NextResponse.json(
+        { error: errorData?.message || "Failed to deliver email." },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({ success: true });
